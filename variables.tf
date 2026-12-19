@@ -134,6 +134,12 @@ variable "ecr_force_delete" {
   default     = true
 }
 
+variable "ecr_image_tag_mutability" {
+  description = "MUTABLE lets you push the same tag (e.g. latest) again; IMMUTABLE forces a new tag for every build."
+  type        = string
+  default     = "MUTABLE"
+}
+
 variable "ecr_keep_last_images" {
   description = "How many images each ECR repository keeps; older ones are expired automatically."
   type        = number

@@ -16,7 +16,7 @@ module "ecr" {
   for_each = var.create ? toset(var.ecr_repositories) : toset([])
 
   repository_name                 = each.key
-  repository_image_tag_mutability = "MUTABLE"
+  repository_image_tag_mutability = var.ecr_image_tag_mutability
   repository_force_delete         = var.ecr_force_delete
   repository_image_scan_on_push   = true
 
